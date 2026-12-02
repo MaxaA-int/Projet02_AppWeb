@@ -7,7 +7,7 @@
         background-color: var(--Bleu-mist);
         padding: 2rem 1rem;
 
-        ul {
+        ul.nav__list {
             padding: 0;
             margin: 0 auto;
             max-width: 1000px;
@@ -22,6 +22,67 @@
                 .notification__bouton {
                     background-color: transparent;
                     border: none;
+                }
+
+                details {
+                    position: relative;
+                    display: inline-block;
+
+                    summary {
+                        list-style: none;
+                        cursor: pointer;
+                    }
+
+                    summary::-webkit-details-marker {
+                        display: none;
+                    }
+
+                    img {
+                        max-width: 45px;
+                        max-height: 45px;
+                    }
+
+                    .notification__liste {
+                        background-color: var(--Bleu-charbon);
+                        padding: 1rem;
+                        gap: 1rem;
+                        flex-direction: column;
+                        justify-content: space-around;
+                        position: absolute;
+                        z-index: 105;
+                        right: 1%;
+                        max-width: 300px;
+                        border-radius: 1rem;
+
+                        h2 {
+                            color: var(--Blanc);
+                        }
+
+                        .notification__item:not(:first-child) {
+                            border-top: 1px solid var(--Blanc);
+                            border-bottom: 1px solid var(--Blanc);
+                            padding-block: 1rem;
+
+                            .notification__item--link {
+
+                                .notification__item--color {
+                                    width: 15px;
+                                    height: 15px;
+                                    border-radius: 1rem;
+                                    margin-right: 0.5rem;
+                                }
+
+                                .notification__item--text {
+                                    color: var(--Orange-coral);
+                                }
+
+                                .notification__item--date {
+                                    color: var(--Orange);
+                                }
+                            }
+                        }
+                    }
+
                 }
             }
         }

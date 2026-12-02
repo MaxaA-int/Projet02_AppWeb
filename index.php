@@ -43,6 +43,21 @@ $pdosResultat->execute();
 $arrListes = $pdosResultat->fetchAll(PDO::FETCH_ASSOC);
 $pdosResultat->closeCursor();
 
+/* Requete Items Urgents */
+$strRequeteSQL = "SELECT t_item.*, t_couleur.hexadecimale
+                FROM t_liste
+                INNER JOIN t_item ON t_liste.id_liste = t_item.id_liste
+                INNER JOIN t_couleur ON t_liste.id_couleur = t_couleur.id_couleur
+                WHERE t_liste.id_utilisateur = :idUtilisateur AND t_item.echeance IS NOT NULL AND t_item.est_complete = 0
+                ORDER BY t_item.echeance ASC
+                LIMIT 3";
+
+$pdosResultat = $pdoConnexion->prepare($strRequeteSQL);
+$pdosResultat->bindParam(':idUtilisateur', $intIdUtilisateur, PDO::PARAM_INT);
+$pdosResultat->execute();
+$arrItemsUrgents = $pdosResultat->fetchAll(PDO::FETCH_ASSOC);
+$pdosResultat->closeCursor();
+
 /**
  * @param $p_couleur
  * @return false|string
@@ -108,12 +123,17 @@ function simplifierTexte($p_couleur)
                             <div class="item__controle flex">
                                 <form action="pages/liste/maj/index.php" method="get">
                                     <input type="hidden" name="idListe" value="<?php echo $liste['id_liste'] ?>">
-                                    <input type="submit" name="btn_afficher" value="">
+                                    <input type="submit" name="btn_afficher" value=""
+                                           aria-label="Editer la liste <?php echo $liste['nom_liste'] ?>">
                                 </form>
 
                                 <form action="index.php" method="get">
                                     <input type="hidden" name="idListe" value="<?php echo $liste['id_liste'] ?>">
-                                    <input type="submit" name="btn_suppression" value="">
+                                    <input type="submit" name="btn_suppression"
+                                           class="btn-open-modal"
+                                           data-item-id="item-<?php echo $liste['id_liste'] ?>" value=""
+                                           data-item-name="<?php echo $liste['nom_liste'] ?>"
+                                           aria-label="Supprimer la liste <?php echo $liste['nom_liste'] ?>">
                                 </form>
                             </div>
                         </div>
@@ -124,6 +144,26 @@ function simplifierTexte($p_couleur)
             </ul>
 
         </div>
+
+        <div id="statusMessage" role="status" aria-live="polite"></div>
+
+        <dialog id="confirmDialog" class="modal-confirm" aria-labelledby="dialogTitle" aria-describedby="dialogDesc">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span aria-hidden="true" style="font-size: 1.5rem;">⚠️</span>
+                    <h2 id="dialogTitle">Confirmer la suppression</h2>
+                </div>
+
+                <p id="dialogDesc" class="modal-body">
+                    Êtes-vous sûr de vouloir supprimer cet élément ? Cette action est irréversible.
+                </p>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancelBtn" class="btn">Annuler</button>
+                    <button type="button" id="confirmBtn" class="btn btn-danger">Supprimer définitivement</button>
+                </div>
+            </div>
+        </dialog>
     </div>
 </main>
 
