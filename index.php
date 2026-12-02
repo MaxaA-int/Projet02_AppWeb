@@ -17,6 +17,18 @@ $pdosResultat->execute();
 $arrUtilisateur = $pdosResultat->fetch(PDO::FETCH_ASSOC);
 $pdosResultat->closeCursor();
 
+/* Requete Suppression liste */
+if (isset($_GET['btn_suppression'])) {
+    $strRequete = "DELETE FROM t_liste 
+                    WHERE id_liste = :idListe AND id_utilisateur = :idUtilisateur";
+
+    $pdosResultat = $pdoConnexion->prepare($strRequete);
+    $pdosResultat->bindParam(':idListe', $_GET['idListe'], PDO::PARAM_INT);
+    $pdosResultat->bindParam(':idUtilisateur', $intIdUtilisateur, PDO::PARAM_INT);
+    $pdosResultat->execute();
+    $pdosResultat->closeCursor();
+}
+
 /* Requete des listes de l'utilisateur */
 $strRequete = "SELECT t_liste.*, t_couleur.nom_couleur_fr, COUNT(t_item.id_item) AS nb_items
                 FROM t_liste
@@ -99,7 +111,10 @@ function simplifierTexte($p_couleur)
                                     <input type="submit" name="btn_afficher" value="">
                                 </form>
 
-                                <input type="button" name="btn_delete" value="">
+                                <form action="index.php" method="get">
+                                    <input type="hidden" name="idListe" value="<?php echo $liste['id_liste'] ?>">
+                                    <input type="submit" name="btn_suppression" value="">
+                                </form>
                             </div>
                         </div>
                     </li>

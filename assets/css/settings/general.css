@@ -135,6 +135,12 @@
         font-size: 1rem;
     }
 
+    .message-erreur {
+        color: var(--Error);
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
     .lien-retour {
         display: flex;
         gap: 0.5rem;

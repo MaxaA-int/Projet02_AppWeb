@@ -91,7 +91,7 @@
                                     cursor: pointer;
                                 }
 
-                                input[name="btn_delete"] {
+                                input[name="btn_suppression"] {
                                     background-image: url("../../img/icons/delete.svg");
                                     background-color: var(--Error);
                                     border: none;

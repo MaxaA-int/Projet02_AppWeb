@@ -7,7 +7,6 @@ $strCodeOperation = "";
 $strCodeErreur = "00000";
 $strMessageErreur = "";
 $strEnteteH1 = "";
-$strTexteBoutonValider = "";
 
 include($niveau . 'assets/inc/config.inc.php');
 
@@ -29,18 +28,21 @@ switch (true) {
         break;
     case isset($_GET['btn_nouveau']);
         $strCodeOperation = "nouveau";
-        $strEnteteH1 = "A";
+        $strEnteteH1 = "Ajout d'une nouvelle liste";
         break;
     case isset($_GET['btn_ajouter']);
         $strCodeOperation = "ajouter";
+        $strEnteteH1 = "Ajouter une liste";
         break;
     case isset($_GET['btn_supprimer']);
         $strCodeOperation = "supprimer";
         $strEnteteH1 = "Suppression de la liste";
         break;
+    case isset($_GET['btn_annuler']);
+        $strCodeOperation = "annuler";
+        break;
     default:
         $strCodeOperation = "afficher";
-        $strEnteteH1 = "Affichage de la liste";
 }
 
 /* SI NOUVELLE LISTE - BOUTON CRÉER UNE NOUVELLE LISTE */
@@ -50,12 +52,10 @@ if ($strCodeOperation === "ajouter") {
     $arrListe['id_couleur'] = 0;
     $arrListe['id_utilisateur'] = $intIdUtilisateur;
     $strEnteteH1 = "Création d'une nouvelle liste";
-    $strTexteBoutonValider = "Créer la liste";
 }
 
 /* MODIFICATION D'UNE LISTE - BOUTON ÉDITER */
 if ($strCodeOperation === "afficher") {
-    /* Requête pour obtenir les info de la liste */
     $strRequete = "SELECT *
                 FROM t_liste 
                 WHERE id_liste = :idListe";
@@ -66,22 +66,22 @@ if ($strCodeOperation === "afficher") {
     $arrListe = $pdosResultat->fetch(PDO::FETCH_ASSOC);
     $pdosResultat->closecursor();
     $strEnteteH1 = "Modification de la liste $arrListe[nom_liste]";
-    $strTexteBoutonValider = "Enregistrer les modifications";
 }
 
 /* CONDITIONS ET REQUETES POUR VALIDER ET METTRE À JOUR */
-if ($strCodeOperation === "modifier" || $strCodeOperation === "ajouter" || $strCodeOperation === "supprimer") {
-    $arrListe['id_liste'] = $_GET['idListe'];
+if ($strCodeOperation === "modifier" || $strCodeOperation === "nouveau" || $strCodeOperation === "supprimer") {
+    $arrListe['id_liste'] = (int)$_GET['idListe'];
     $arrListe['nom_liste'] = $_GET['nom_liste'];
-    $arrListe['id_couleur'] = $_GET['idCouleur'];
-    $arrListe['id_utilisateur'] = $_GET['idUtilisateur'];
+    $arrListe['id_couleur'] = isset($_GET['idCouleur']) ? (int)$_GET['idCouleur'] : 0;
+    $arrListe['id_utilisateur'] = (int)$_GET['idUtilisateur'];
+    $strEnteteH1 = "Modification de la liste $arrListe[nom_liste]";
 
     if ((validerNom() && validerIdCouleur()) || $strCodeOperation === "supprimer") {
         if ($strCodeOperation === "modifier") {
             $strRequeteSQL = "UPDATE t_liste
                         SET nom_liste = :nomListe, id_couleur = :idCouleur
                         WHERE id_liste = :idListe AND id_utilisateur = :idUtilisateur";
-        } elseif ($strCodeOperation === "ajouter") {
+        } elseif ($strCodeOperation === "nouveau") {
             $strRequeteSQL = "INSERT INTO t_liste (nom_liste, id_couleur, id_utilisateur)
                         VALUES (:nomListe, :idCouleur, :idUtilisateur)";
         } elseif ($strCodeOperation === "supprimer") {
@@ -96,8 +96,12 @@ if ($strCodeOperation === "modifier" || $strCodeOperation === "ajouter" || $strC
             $pdosResultat->bindParam(':idCouleur', $arrListe['id_couleur'], PDO::PARAM_INT);
         }
 
+        if ($strCodeOperation !== "nouveau") {
+            $pdosResultat->bindParam(':idListe', $arrListe['id_liste'], PDO::PARAM_INT);
+        }
+
         $pdosResultat->bindParam(':idUtilisateur', $arrListe['id_utilisateur'], PDO::PARAM_INT);
-        $pdosResultat->bindParam(':idListe', $arrListe['id_liste'], PDO::PARAM_INT);
+
         $pdosResultat->execute();
         $strCodeErreur = $pdosResultat->errorCode();
     }
@@ -148,7 +152,7 @@ function validerIdCouleur()
     global $strCodeErreur;
     global $arrMessagesErreur;
 
-    if (!isset($_GET['couleur_liste']) || $_GET['couleur_liste'] == 0) {
+    if (!isset($_GET['idCouleur']) || $_GET['idCouleur'] == 0) {
         $strCodeErreur = "-1";
         $arrMessagesErreur['couleurs'] = $jsonMessagesErreur->couleurs->erreurs->vide;
         return false;
@@ -187,7 +191,7 @@ function ecrireChecked($valeurRadio, $nomRadio)
 if ($strCodeErreur !== "00000") {
     $strMessageErreur = "Une erreur est survenue lors de l'opération. Veuillez vérifier les champs et réessayer.";
 } else {
-    if ($strCodeOperation !== "afficher" && $strCodeOperation !== "nouveau") {
+    if ($strCodeOperation !== "afficher" && $strCodeOperation !== "ajouter") {
         header('Location:' . $niveau . "index.php?strCodeOperation=$strCodeOperation");
     }
 }
@@ -238,7 +242,9 @@ if ($strCodeErreur !== "00000") {
                 <li class="form__item">
                     <label for="nom_liste">Nom de la liste :</label>
                     <input type="text" name="nom_liste" id="nom_liste" value="<?php echo $arrListe['nom_liste'] ?>">
+                    <span class="message-erreur"><?php echo $arrMessagesErreur["nom_liste"] ?></span>
                 </li>
+
                 <li class="form__item">
                     <p class="couleur-liste__label">Couleur de la liste :</p>
 
@@ -258,12 +264,22 @@ if ($strCodeErreur !== "00000") {
                             </li>
                         <?php } ?>
                     </ul>
+                    <span class="message-erreur"><?php echo $arrMessagesErreur["couleurs"] ?></span>
                 </li>
 
                 <li class="form__item form__item--controle flex">
                     <input type="submit" class="btn-secondaire" name="btn_annuler" value="Annuler">
-                    <input type="submit" class="btn-principal" name="btn_modifier"
-                           value="<?php echo $strTexteBoutonValider ?>">
+
+                    <?php
+                    if ($strCodeOperation === "modifier" || $strCodeOperation === "afficher") { ?>
+                        <input type="submit" class="btn-secondaire" name="btn_supprimer" value="Supprimer">
+                        <input type="submit" class="btn-principal" name="btn_modifier"
+                               value="Enregistrer les modifications">
+                    <?php } else if ($strCodeOperation === "ajouter" || $strCodeOperation === "nouveau") { ?>
+                        <input type="submit" class="btn-principal" name="btn_nouveau"
+                               value="Créer la liste">
+
+                    <?php } ?>
                 </li>
             </ul>
 
