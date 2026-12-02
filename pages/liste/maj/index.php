@@ -1,5 +1,7 @@
 <?php
 
+/* PHP Projet 02 - AppWeb - RPNI 01 */
+
 $niveau = "../../../";
 $strCodeOperation = "";
 $strCodeErreur = "00000";
@@ -11,6 +13,15 @@ include($niveau . 'assets/inc/config.inc.php');
 
 $intIdUtilisateur = isset($_GET['idUtilisateur']) ? (int)$_GET['idUtilisateur'] : 1;
 $intIdListe = isset($_GET['idListe']) ? (int)$_GET['idListe'] : 0;
+
+$strFichierTexte = file_get_contents($niveau . 'assets/js/objJSONMessages.json');
+$jsonMessagesErreur = json_decode($strFichierTexte);
+
+$arrMessagesErreur = array();
+$arrListe = array();
+
+$arrMessagesErreur['nom_liste'] = "";
+$arrMessagesErreur['couleurs'] = "";
 
 switch (true) {
     case isset($_GET['btn_modifier']);
@@ -31,8 +42,6 @@ switch (true) {
         $strCodeOperation = "afficher";
         $strEnteteH1 = "Affichage de la liste";
 }
-
-$arrListe = array();
 
 /* SI NOUVELLE LISTE - BOUTON CRÉER UNE NOUVELLE LISTE */
 if ($strCodeOperation === "ajouter") {
@@ -66,6 +75,32 @@ if ($strCodeOperation === "modifier" || $strCodeOperation === "ajouter" || $strC
     $arrListe['nom_liste'] = $_GET['nom_liste'];
     $arrListe['id_couleur'] = $_GET['idCouleur'];
     $arrListe['id_utilisateur'] = $_GET['idUtilisateur'];
+
+    if ((validerNom() && validerIdCouleur()) || $strCodeOperation === "supprimer") {
+        if ($strCodeOperation === "modifier") {
+            $strRequeteSQL = "UPDATE t_liste
+                        SET nom_liste = :nomListe, id_couleur = :idCouleur
+                        WHERE id_liste = :idListe AND id_utilisateur = :idUtilisateur";
+        } elseif ($strCodeOperation === "ajouter") {
+            $strRequeteSQL = "INSERT INTO t_liste (nom_liste, id_couleur, id_utilisateur)
+                        VALUES (:nomListe, :idCouleur, :idUtilisateur)";
+        } elseif ($strCodeOperation === "supprimer") {
+            $strRequeteSQL = "DELETE FROM t_liste
+                        WHERE id_liste = :idListe AND id_utilisateur = :idUtilisateur";
+        }
+
+        $pdosResultat = $pdoConnexion->prepare($strRequeteSQL);
+
+        if ($strCodeOperation !== "supprimer") {
+            $pdosResultat->bindParam(':nomListe', $arrListe['nom_liste'], PDO::PARAM_STR);
+            $pdosResultat->bindParam(':idCouleur', $arrListe['id_couleur'], PDO::PARAM_INT);
+        }
+
+        $pdosResultat->bindParam(':idUtilisateur', $arrListe['id_utilisateur'], PDO::PARAM_INT);
+        $pdosResultat->bindParam(':idListe', $arrListe['id_liste'], PDO::PARAM_INT);
+        $pdosResultat->execute();
+        $strCodeErreur = $pdosResultat->errorCode();
+    }
 }
 
 /* Requête pour les couleurs */
@@ -75,6 +110,52 @@ $pdosResultat = $pdoConnexion->prepare($strRequete);
 $pdosResultat->execute();
 $arrListeCouleurs = $pdosResultat->fetchAll();
 $pdosResultat->closecursor();
+
+/**
+ * Valide que le nom et le prénom ne sont pas vides et ne dépassent pas 50 caractères
+ * @return bool
+ */
+function validerNom()
+{
+    global $strCodeErreur;
+    global $jsonMessagesErreur;
+    global $arrMessagesErreur;
+    $motif = "/^[a-zA-ZÀ-ÿ0-9 '\-#]{1,55}$/u";
+
+    if (trim($_GET['nom_liste']) == "") {
+        $strCodeErreur = "-1";
+        $arrMessagesErreur['nom_liste'] = $jsonMessagesErreur->nom_liste->erreurs->vide;
+        return false;
+    }
+
+    if (!preg_match($motif, $_GET['nom_liste'])) {
+        $strCodeErreur = "-1";
+        $arrMessagesErreur['nom_liste'] = $jsonMessagesErreur->nom_liste->erreurs->motif;
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * Valide que le sexe est soit M ou F
+ * @return bool
+ */
+
+function validerIdCouleur()
+{
+    global $jsonMessagesErreur;
+    global $strCodeErreur;
+    global $arrMessagesErreur;
+
+    if (!isset($_GET['couleur_liste']) || $_GET['couleur_liste'] == 0) {
+        $strCodeErreur = "-1";
+        $arrMessagesErreur['couleurs'] = $jsonMessagesErreur->couleurs->erreurs->vide;
+        return false;
+    }
+
+    return true;
+}
 
 /**
  * @param $p_couleur
@@ -101,6 +182,14 @@ function ecrireChecked($valeurRadio, $nomRadio)
         $strCocher = 'checked="checked"';
     }
     return $strCocher;
+}
+
+if ($strCodeErreur !== "00000") {
+    $strMessageErreur = "Une erreur est survenue lors de l'opération. Veuillez vérifier les champs et réessayer.";
+} else {
+    if ($strCodeOperation !== "afficher" && $strCodeOperation !== "nouveau") {
+        header('Location:' . $niveau . "index.php?strCodeOperation=$strCodeOperation");
+    }
 }
 
 ?>
