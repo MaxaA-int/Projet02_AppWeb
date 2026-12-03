@@ -58,10 +58,11 @@ if ($strCodeOperation === "ajouter") {
 if ($strCodeOperation === "afficher") {
     $strRequete = "SELECT *
                 FROM t_liste 
-                WHERE id_liste = :idListe";
+                WHERE id_liste = :idListe AND id_utilisateur = :idUtilisateur";
 
     $pdosResultat = $pdoConnexion->prepare($strRequete);
     $pdosResultat->bindValue(':idListe', $intIdListe);
+    $pdosResultat->bindValue(':idUtilisateur', $intIdUtilisateur);
     $pdosResultat->execute();
     $arrListe = $pdosResultat->fetch(PDO::FETCH_ASSOC);
     $pdosResultat->closecursor();
@@ -234,7 +235,7 @@ if ($strCodeErreur !== "00000") {
 
         <h1><?php echo $strEnteteH1 ?></h1>
 
-        <form action="index.php" method="get" class="form-maj-liste">
+        <form action="index.php" method="get" class="form-maj-liste" id="form-maj-liste">
             <input type="hidden" name="idUtilisateur" value="<?php echo $intIdUtilisateur ?>">
             <input type="hidden" name="idListe" value="<?php echo $intIdListe ?>">
 
@@ -242,7 +243,7 @@ if ($strCodeErreur !== "00000") {
                 <li class="form__item">
                     <label for="nom_liste">Nom de la liste :</label>
                     <input type="text" name="nom_liste" id="nom_liste" value="<?php echo $arrListe['nom_liste'] ?>">
-                    <span class="message-erreur"><?php echo $arrMessagesErreur["nom_liste"] ?></span>
+                    <span class="message-erreur" id="nom_liste_champ-erreur"><?php echo $arrMessagesErreur["nom_liste"] ?></span>
                 </li>
 
                 <li class="form__item">
@@ -264,7 +265,7 @@ if ($strCodeErreur !== "00000") {
                             </li>
                         <?php } ?>
                     </ul>
-                    <span class="message-erreur"><?php echo $arrMessagesErreur["couleurs"] ?></span>
+                    <span class="message-erreur" id="id_couleur_champ-erreur"><?php echo $arrMessagesErreur["couleurs"] ?></span>
                 </li>
 
                 <li class="form__item form__item--controle flex">

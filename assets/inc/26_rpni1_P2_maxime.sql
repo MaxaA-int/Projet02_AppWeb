@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost
--- Generation Time: Nov 18, 2026 at 08:31 PM
--- Server version: 10.5.29-MariaDB
--- PHP Version: 8.4.27
+-- Host: localhost:8889
+-- Generation Time: Dec 03, 2026 at 02:51 PM
+-- Server version: 8.0.44
+-- PHP Version: 8.3.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,12 +28,12 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `t_couleur` (
-  `id_couleur` tinyint(3) UNSIGNED NOT NULL,
+  `id_couleur` tinyint UNSIGNED NOT NULL,
   `nom_couleur_fr` varchar(25) NOT NULL,
   `nom_couleur_en` varchar(25) NOT NULL,
   `hexadecimale` varchar(6) NOT NULL,
   `rgb` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Dumping data for table `t_couleur`
@@ -68,12 +68,12 @@ INSERT INTO `t_couleur` (`id_couleur`, `nom_couleur_fr`, `nom_couleur_en`, `hexa
 --
 
 CREATE TABLE `t_item` (
-  `id_item` int(10) UNSIGNED NOT NULL,
+  `id_item` int UNSIGNED NOT NULL,
   `item` varchar(55) NOT NULL,
   `echeance` datetime DEFAULT NULL,
-  `est_complete` tinyint(1) NOT NULL DEFAULT 1,
-  `id_liste` int(10) UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+  `est_complete` tinyint(1) NOT NULL DEFAULT '1',
+  `id_liste` int UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Dumping data for table `t_item`
@@ -243,11 +243,11 @@ INSERT INTO `t_item` (`id_item`, `item`, `echeance`, `est_complete`, `id_liste`)
 --
 
 CREATE TABLE `t_liste` (
-  `id_liste` int(10) UNSIGNED NOT NULL,
+  `id_liste` int UNSIGNED NOT NULL,
   `nom_liste` varchar(50) NOT NULL COMMENT 'limite de 25 caractères',
-  `id_couleur` tinyint(3) UNSIGNED NOT NULL,
-  `id_utilisateur` int(10) UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+  `id_couleur` tinyint UNSIGNED NOT NULL,
+  `id_utilisateur` int UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Dumping data for table `t_liste`
@@ -269,12 +269,12 @@ INSERT INTO `t_liste` (`id_liste`, `nom_liste`, `id_couleur`, `id_utilisateur`) 
 --
 
 CREATE TABLE `t_utilisateur` (
-  `id_utilisateur` int(10) UNSIGNED NOT NULL,
+  `id_utilisateur` int UNSIGNED NOT NULL,
   `prenom` varchar(255) NOT NULL,
   `nom` varchar(255) NOT NULL,
   `courriel` varchar(50) NOT NULL,
   `mot_de_passe` varchar(15) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Dumping data for table `t_utilisateur`
@@ -322,35 +322,41 @@ ALTER TABLE `t_utilisateur`
 -- AUTO_INCREMENT for table `t_couleur`
 --
 ALTER TABLE `t_couleur`
-  MODIFY `id_couleur` tinyint(3) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id_couleur` tinyint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `t_item`
 --
 ALTER TABLE `t_item`
-  MODIFY `id_item` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=158;
+  MODIFY `id_item` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=158;
 
 --
 -- AUTO_INCREMENT for table `t_liste`
 --
 ALTER TABLE `t_liste`
-  MODIFY `id_liste` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id_liste` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `t_utilisateur`
 --
 ALTER TABLE `t_utilisateur`
-  MODIFY `id_utilisateur` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_utilisateur` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
 --
 
 --
+-- Constraints for table `t_item`
+--
+ALTER TABLE `t_item`
+  ADD CONSTRAINT `t_item` FOREIGN KEY (`id_liste`) REFERENCES `t_liste` (`id_liste`) ON DELETE CASCADE ON UPDATE RESTRICT;
+
+--
 -- Constraints for table `t_liste`
 --
 ALTER TABLE `t_liste`
-  ADD CONSTRAINT `t_liste_ibfk_2` FOREIGN KEY (`id_utilisateur`) REFERENCES `t_utilisateur` (`id_utilisateur`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `t_liste_ibfk_2` FOREIGN KEY (`id_utilisateur`) REFERENCES `t_utilisateur` (`id_utilisateur`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `t_liste_ibfk_3` FOREIGN KEY (`id_couleur`) REFERENCES `t_couleur` (`id_couleur`) ON UPDATE CASCADE;
 COMMIT;
 
