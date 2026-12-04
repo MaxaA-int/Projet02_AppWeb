@@ -119,25 +119,26 @@ function simplifierTexte($p_couleur)
 
                 <?php
                 foreach ($arrListes as $liste) { ?>
-
                     <li class="liste__item liste-<?php echo simplifiertexte($liste['nom_couleur_fr']) ?>">
-                        <p class="gros-texte item__titre"><?php echo $liste['nom_liste'] ?></p>
-                        <div class="item__contenu flex">
-                            <p><?php echo $liste['nb_items'] ?> items</p>
-                            <div class="item__controle flex">
-                                <form action="pages/liste/maj/index.php" method="get">
-                                    <input type="hidden" name="idListe" value="<?php echo $liste['id_liste'] ?>">
-                                    <input type="submit" name="btn_afficher" value=""
-                                           aria-label="Editer la liste <?php echo $liste['nom_liste'] ?>">
-                                </form>
+                        <a href="pages/liste/index.php?idListe=<?php echo $liste['id_liste'] ?>">
+                            <p class="gros-texte item__titre"><?php echo $liste['nom_liste'] ?></p>
+                            <div class="item__contenu flex">
+                                <p><?php echo $liste['nb_items'] ?> items</p>
+                                <div class="item__controle flex">
+                                    <form action="pages/liste/maj/index.php" method="get">
+                                        <input type="hidden" name="idListe" value="<?php echo $liste['id_liste'] ?>">
+                                        <input type="submit" name="btn_afficher" value=""
+                                               aria-label="Editer la liste <?php echo $liste['nom_liste'] ?>">
+                                    </form>
 
-                                <input type="button" name="btn_suppression"
-                                       class="btn-open-modal"
-                                       data-item-id="<?php echo $liste['id_liste'] ?>" value=""
-                                       data-item-name="<?php echo $liste['nom_liste'] ?>"
-                                       aria-label="Supprimer la liste <?php echo $liste['nom_liste'] ?>">
+                                    <input type="button" name="btn_suppression"
+                                           class="btn-open-modal"
+                                           data-item-id="<?php echo $liste['id_liste'] ?>" value=""
+                                           data-item-name="<?php echo $liste['nom_liste'] ?>"
+                                           aria-label="Supprimer la liste <?php echo $liste['nom_liste'] ?>">
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     </li>
 
                 <?php } ?>

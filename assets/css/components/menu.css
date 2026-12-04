@@ -24,9 +24,14 @@
                     border: none;
                 }
 
+                details:open img {
+                    content: url("../../img/icons/notification-active.svg");
+                }
+
                 details {
                     position: relative;
                     display: inline-block;
+
 
                     summary {
                         list-style: none;

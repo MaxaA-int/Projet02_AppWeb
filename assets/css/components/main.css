@@ -32,10 +32,19 @@
                     gap: 1.5rem;
                     flex-direction: column;
 
+                    .liste__item:has(a:hover) {
+                        box-shadow: 0 0 1rem var(--Bleu-mist);
+                    }
+
                     .liste__item {
                         width: 100%;
                         border-radius: 1rem;
                         margin: 0;
+
+
+                        a {
+                            text-decoration: none;
+                        }
 
                         .item__titre {
                             background-color: var(--Bleu-deep);
@@ -83,12 +92,21 @@
 
                                 }
 
+                                input[name="btn_afficher"]:hover {
+                                    background-color: var(--Orange-coral);
+                                }
+
+                                input[name="btn_suppression"]:hover {
+                                    background-color: var(--Orange);
+                                }
+
                                 input[name="btn_afficher"] {
                                     background-image: url("../../img/icons/edit.svg");
                                     background-color: var(--Warning);
                                     border: none;
                                     border-radius: 0.5rem;
                                     cursor: pointer;
+
                                 }
 
                                 input[name="btn_suppression"] {
