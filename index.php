@@ -98,6 +98,10 @@ function simplifierTexte($p_couleur)
 <main class="main" id="main">
     <div class="main__containeur">
 
+        <div id="successSummary" class="alert-success" role="status" aria-live="polite">
+            <p id="successSummaryText"></p>
+        </div>
+
         <h1>Bienvenue <?php echo $arrUtilisateur['prenom'] ?> !</h1>
 
         <div class="liste__haut flex">

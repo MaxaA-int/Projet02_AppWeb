@@ -8,6 +8,9 @@ const confirmBtn = document.getElementById('confirmBtn');
 const statusMessage = document.getElementById('statusMessage');
 const openButtons = document.querySelectorAll('.btn-open-modal');
 
+const refSuccessSummary = document.getElementById('successSummary');
+const refSuccessSummaryText = document.getElementById('successSummaryText');
+
 let triggerButton = null;
 let targetElementId = null;
 
@@ -63,6 +66,7 @@ function confirmerSuppression() {
 
     dialog.close();
 
+    refSuccessSummaryText.textContent = '✅ La liste « ' + itemName + ' » a été supprimée avec succès.';
     statusMessage.textContent = 'L\'élément « ' + itemName + ' » a été supprimé.';
     statusMessage.style.display = 'block';
 }
@@ -72,59 +76,75 @@ confirmBtn.addEventListener('click', confirmerSuppression);
 
 /* JS POUR LA VALIDATION DE FORMULAIRE */
 
+
+const refForm = document.getElementById('form-maj-liste');
+const refInputName = document.getElementById('nom_liste');
+const refInputNameErreur = document.getElementById('nom_liste_champ-erreur');
+const arrInputCouleur = document.querySelectorAll('input[name="idCouleur"]');
+const refInputCouleurErreur = document.getElementById('id_couleur_champ-erreur');
+
+const refErrorSummary = document.getElementById('errorSummary');
+const refErrorSummaryText = document.getElementById('errorSummaryText');
+
 if (window.location.pathname.includes("/pages/liste/maj/index.php")) {
     console.log("Page de MAJ");
-
-    const refForm = document.getElementById('form-maj-liste');
-    const refInputName = document.getElementById('nom_liste');
-    const refInputNameErreur = document.getElementById('nom_liste_champ-erreur');
-    const arrInputCouleur = document.querySelectorAll('input[name="idCouleur"]');
-    const refInputCouleurErreur = document.getElementById('id_couleur_champ-erreur');
 
     refForm.addEventListener('submit', validerFormulaire);
     refInputName.addEventListener('input', verifierChampNom);
     refInputName.addEventListener('blur', verifierChampNom);
+}
 
-    function verifierChampNom() {
-        let regexNom = /^[a-zA-ZÀ-ÿ0-9 '\-#]{1,55}$/u;
-        let strValeur = refInputName.value.trim();
+function verifierChampNom() {
+    let regexNom = /^[a-zA-ZÀ-ÿ0-9 '\-#]{1,55}$/u;
+    let strValeur = refInputName.value.trim();
 
-        if (strValeur === '') {
-            refInputNameErreur.textContent = "Le nom de la liste est obligatoire.";
-            return false;
-        }
-
-        if (!regexNom.test(strValeur)) {
-            refInputNameErreur.textContent = "Le nom de la liste ne doit pas dépasser 55 caractères et ne peut contenir que des lettres, des chiffres, des espaces, des apostrophes, des tirets et le caractère #.";
-            return false;
-        }
-
-        refInputNameErreur.textContent = "";
-        return true;
+    if (strValeur === '') {
+        refInputNameErreur.textContent = "Le nom de la liste est obligatoire.";
+        return false;
     }
 
-    function verifierChampCouleur() {
-        let isChecked = false;
-        arrInputCouleur.forEach((input) => {
-            if (input.checked) {
-                isChecked = true;
-            }
-        });
-
-        if (!isChecked) {
-            refInputCouleurErreur.textContent = "Veuillez sélectionner une couleur.";
-            return false;
-        }
-
-        refInputCouleurErreur.textContent = "";
-        return true;
+    if (!regexNom.test(strValeur)) {
+        refInputNameErreur.textContent = "Le nom de la liste ne doit pas dépasser 55 caractères et ne peut contenir que des lettres, des chiffres, des espaces, des apostrophes, des tirets et le caractère #.";
+        return false;
     }
 
-    function validerFormulaire(event) {
+    refInputNameErreur.textContent = "";
+    return true;
+}
 
-        if (!verifierChampNom() || !verifierChampCouleur()) {
-            event.preventDefault();
+function verifierChampCouleur() {
+    let isChecked = false;
+    arrInputCouleur.forEach((input) => {
+        if (input.checked) {
+            isChecked = true;
         }
+    });
+
+    if (!isChecked) {
+        refInputCouleurErreur.textContent = "Veuillez sélectionner une couleur.";
+        return false;
     }
+
+    refInputCouleurErreur.textContent = "";
+    return true;
+}
+
+function validerFormulaire(event) {
+
+    if (!verifierChampNom() || !verifierChampCouleur()) {
+        event.preventDefault();
+        refErrorSummaryText.textContent = "Le formulaire contient des erreurs. Veuillez corriger les champs indiqués.";
+        refErrorSummary.hidden = false;
+
+        if (!verifierChampNom()) {
+            refInputName.focus();
+        } else if (!verifierChampCouleur()) {
+            arrInputCouleur[0].focus();
+        }
+    } else {
+        const strNomSaisi = refInputName.value.trim();
+        refSuccessSummaryText.textContent = '✅ La liste « ' + strNomSaisi + ' » a été créée avec succès.';
+    }
+
 }
 

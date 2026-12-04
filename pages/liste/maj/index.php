@@ -231,6 +231,10 @@ if ($strCodeErreur !== "00000") {
         echo "<p>Code d'opération : $strCodeOperation</p> <br>";
         ?>
 
+        <div id="errorSummary" class="alert-error" role="alert" hidden>
+            <p id="errorSummaryText" class="message-erreur"></p>
+        </div>
+
         <a href="<?php echo $niveau ?>" class="lien-retour">Retour à l'accueil</a>
 
         <h1><?php echo $strEnteteH1 ?></h1>
