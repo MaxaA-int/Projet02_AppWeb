@@ -127,14 +127,11 @@ function simplifierTexte($p_couleur)
                                            aria-label="Editer la liste <?php echo $liste['nom_liste'] ?>">
                                 </form>
 
-                                <form action="index.php" method="get">
-                                    <input type="hidden" name="idListe" value="<?php echo $liste['id_liste'] ?>">
-                                    <input type="submit" name="btn_suppression"
-                                           class="btn-open-modal"
-                                           data-item-id="item-<?php echo $liste['id_liste'] ?>" value=""
-                                           data-item-name="<?php echo $liste['nom_liste'] ?>"
-                                           aria-label="Supprimer la liste <?php echo $liste['nom_liste'] ?>">
-                                </form>
+                                <input type="button" name="btn_suppression"
+                                       class="btn-open-modal"
+                                       data-item-id="<?php echo $liste['id_liste'] ?>" value=""
+                                       data-item-name="<?php echo $liste['nom_liste'] ?>"
+                                       aria-label="Supprimer la liste <?php echo $liste['nom_liste'] ?>">
                             </div>
                         </div>
                     </li>
@@ -160,7 +157,12 @@ function simplifierTexte($p_couleur)
 
                 <div class="modal-footer">
                     <button type="button" id="cancelBtn" class="btn">Annuler</button>
-                    <button type="button" id="confirmBtn" class="btn btn-danger">Supprimer définitivement</button>
+
+                    <form action="index.php" method="get">
+                        <input type="hidden" name="idListe" id="hiddenIdListe" value="">
+                        <input type="hidden" name="btn_suppression" value="">
+                        <button type="submit" id="confirmBtn" class="btn btn-danger">Supprimer définitivement</button>
+                    </form>
                 </div>
             </div>
         </dialog>

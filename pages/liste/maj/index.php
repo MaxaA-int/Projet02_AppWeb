@@ -243,7 +243,8 @@ if ($strCodeErreur !== "00000") {
                 <li class="form__item">
                     <label for="nom_liste">Nom de la liste :</label>
                     <input type="text" name="nom_liste" id="nom_liste" value="<?php echo $arrListe['nom_liste'] ?>">
-                    <span class="message-erreur" id="nom_liste_champ-erreur"><?php echo $arrMessagesErreur["nom_liste"] ?></span>
+                    <span class="message-erreur"
+                          id="nom_liste_champ-erreur"><?php echo $arrMessagesErreur["nom_liste"] ?></span>
                 </li>
 
                 <li class="form__item">
@@ -265,7 +266,8 @@ if ($strCodeErreur !== "00000") {
                             </li>
                         <?php } ?>
                     </ul>
-                    <span class="message-erreur" id="id_couleur_champ-erreur"><?php echo $arrMessagesErreur["couleurs"] ?></span>
+                    <span class="message-erreur"
+                          id="id_couleur_champ-erreur"><?php echo $arrMessagesErreur["couleurs"] ?></span>
                 </li>
 
                 <li class="form__item form__item--controle flex">
@@ -273,10 +275,18 @@ if ($strCodeErreur !== "00000") {
 
                     <?php
                     if ($strCodeOperation === "modifier" || $strCodeOperation === "afficher") { ?>
-                        <input type="submit" class="btn-secondaire" name="btn_supprimer" value="Supprimer">
+
+                        <input type="button" class="btn-secondaire btn-open-modal"
+                               data-item-id="<?php echo $intIdListe ?>"
+                               data-item-name="<?php echo $arrListe['nom_liste'] ?>"
+                               aria-label="Supprimer la liste <?php echo $arrListe['nom_liste'] ?>" name="btn_supprimer"
+                               value="Supprimer">
+
                         <input type="submit" class="btn-principal" name="btn_modifier"
                                value="Enregistrer les modifications">
+
                     <?php } else if ($strCodeOperation === "ajouter" || $strCodeOperation === "nouveau") { ?>
+
                         <input type="submit" class="btn-principal" name="btn_nouveau"
                                value="Créer la liste">
 
@@ -285,6 +295,31 @@ if ($strCodeErreur !== "00000") {
             </ul>
 
         </form>
+
+        <div id="statusMessage" role="status" aria-live="polite"></div>
+
+        <dialog id="confirmDialog" class="modal-confirm" aria-labelledby="dialogTitle" aria-describedby="dialogDesc">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span aria-hidden="true" style="font-size: 1.5rem;">⚠️</span>
+                    <h2 id="dialogTitle">Confirmer la suppression</h2>
+                </div>
+
+                <p id="dialogDesc" class="modal-body">
+                    Êtes-vous sûr de vouloir supprimer cet élément ? Cette action est irréversible.
+                </p>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancelBtn" class="btn">Annuler</button>
+
+                    <form action="<?php echo $niveau?>index.php" method="get">
+                        <input type="hidden" name="idListe" id="hiddenIdListe" value="">
+                        <input type="hidden" name="btn_suppression" value="">
+                        <button type="submit" id="confirmBtn" class="btn btn-danger">Supprimer définitivement</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
 
     </div>
 </main>
