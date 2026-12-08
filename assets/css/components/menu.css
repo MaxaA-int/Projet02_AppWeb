@@ -19,12 +19,22 @@
                 gap: 1rem;
                 align-items: center;
 
+                .compte__link:has(img:hover) {
+                    img {
+                        content: url("../../img/icons/compte-active.svg");
+                    }
+                }
+
                 .notification__bouton {
                     background-color: transparent;
                     border: none;
                 }
 
                 details:open img {
+                    content: url("../../img/icons/notification-active.svg");
+                }
+
+                details:hover img {
                     content: url("../../img/icons/notification-active.svg");
                 }
 

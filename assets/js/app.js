@@ -20,9 +20,11 @@ openButtons.forEach((btn) => {
     btn.addEventListener('click', ouvrirModale);
 })
 
-cancelBtn.addEventListener('click', fermerModale);
-dialog.addEventListener('click', clicExterieur);
-dialog.addEventListener('close', restituerFocus);
+if (cancelBtn) {
+    cancelBtn.addEventListener('click', fermerModale);
+    dialog.addEventListener('click', clicExterieur);
+    dialog.addEventListener('close', restituerFocus);
+}
 
 
 // 1. Ouvrir la modale
@@ -71,7 +73,9 @@ function confirmerSuppression() {
     statusMessage.style.display = 'block';
 }
 
-confirmBtn.addEventListener('click', confirmerSuppression);
+if (confirmBtn) {
+    confirmBtn.addEventListener('click', confirmerSuppression);
+}
 
 
 /* JS POUR LA VALIDATION DE FORMULAIRE */
@@ -130,6 +134,10 @@ function verifierChampCouleur() {
 }
 
 function validerFormulaire(event) {
+
+    if (event.submitter && event.submitter.name === 'btn_annuler') {
+        return;
+    }
 
     if (!verifierChampNom() || !verifierChampCouleur()) {
         event.preventDefault();

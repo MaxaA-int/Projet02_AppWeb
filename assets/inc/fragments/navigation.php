@@ -50,7 +50,7 @@ $pdosResultat->closeCursor();
             </li>
 
             <li class="nav__item">
-                <a href="<?php echo $niveau ?>pages/connexion/compte/index.php" class="nav__link">
+                <a href="<?php echo $niveau ?>pages/connexion/compte/index.php" class="nav__link compte__link">
                     <img src="<?php echo $niveau ?>assets/img/icons/compte.svg"
                          alt="Icon du compte - Accédez à votre compte"></a>
             </li>

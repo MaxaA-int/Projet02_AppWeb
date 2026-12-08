@@ -44,12 +44,10 @@ switch (true) {
 }
 
 /* Requête info de la liste */
-$strRequete = "SELECT t_liste.*, t_couleur.nom_couleur_fr, COUNT(t_item.id_item) AS nb_items
+$strRequete = "SELECT t_liste.*, t_couleur.nom_couleur_fr
                 FROM t_liste
                 INNER JOIN t_couleur ON t_liste.id_couleur = t_couleur.id_couleur
-                LEFT JOIN t_item ON t_liste.id_liste = t_item.id_liste
-                WHERE id_utilisateur = :idUtilisateur AND id_liste = :idListe
-                GROUP BY t_liste.id_liste, t_couleur.nom_couleur_fr";
+                WHERE id_utilisateur = :idUtilisateur AND id_liste = :idListe";
 
 $pdosResultat = $pdoConnexion->prepare($strRequete);
 $pdosResultat->bindValue(':idUtilisateur', $intIdUtilisateur);
@@ -72,6 +70,18 @@ $pdosResultat->bindParam(':idListe', $intIdListe, PDO::PARAM_INT);
 $pdosResultat->execute();
 $arrItems = $pdosResultat->fetchAll(PDO::FETCH_ASSOC);
 $pdosResultat->closeCursor();
+
+/**
+ * @param $p_couleur
+ * @return false|string
+ */
+function simplifierTexte($p_couleur)
+{
+    $resultat = mb_strtolower($p_couleur, 'UTF-8');
+    $transliterator = Transliterator::create('Any-latin; Latin-ASCII');
+
+    return $transliterator->transliterate($resultat);
+}
 
 ?>
 
@@ -109,8 +119,19 @@ $pdosResultat->closeCursor();
 
         <a href="<?php echo $niveau ?>" class="lien-retour">Retour à l'accueil</a>
 
-        <h1>Affichage de la liste <?php $arrListe['nom_liste']?></h1>
+        <h1>Affichage de la liste <?php echo $arrListe['nom_liste'] ?></h1>
 
+        <ul class="liste__items">
+            <?php foreach ($arrItems as $item) { ?>
+                <li class="item__contenu flex">
+                    <span class="item__titre"><?php echo $item['item'] ?></span>
+
+                    <?php if (!empty($item['echeance'])) { ?>
+                        <span class="item__echeance"><?php echo date('d/m/Y', strtotime($item['echeance'])) ?></span>
+                    <?php } ?>
+                </li>
+            <?php } ?>
+        </ul>
 
     </div>
 </main>

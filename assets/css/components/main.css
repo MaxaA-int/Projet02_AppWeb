@@ -10,6 +10,19 @@
             margin: 0 auto;
             padding: 1rem;
 
+            .alert-success {
+                width: fit-content;
+                padding: 1rem;
+                border-radius: 1rem;
+                border: 1px solid var(--salem);
+                margin: 0 auto;
+
+                p {
+                    width: contain;
+                    color: var(--salem);
+                }
+            }
+
             h1 {
                 text-align: center;
                 padding-block: 3rem;
@@ -34,6 +47,11 @@
 
                     .liste__item:has(a:hover) {
                         box-shadow: 0 0 1rem var(--Bleu-mist);
+
+                        a {
+                            text-decoration: underline;
+                            outline-width: 2px;
+                        }
                     }
 
                     .liste__item {
@@ -46,22 +64,28 @@
                             text-decoration: none;
                         }
 
-                        .item__titre {
+                        .liste-titre__containeur {
                             background-color: var(--Bleu-deep);
                             color: var(--Orange-coral);
-                            padding: 1rem;
                             justify-content: space-between;
                             flex-direction: row;
                             align-items: center;
                             border-top-right-radius: 1rem;
-                            margin: 0;
+                            padding: 1rem;
 
-                            button {
-                                padding: 0;
-                                width: 10%;
-                                height: 45px;
+                            .item__titre {
+                                color: var(--Orange-coral);
+                                margin: 0;
+                            }
+
+                            a {
+                                outline: 1px solid var(--Orange-coral);
+                                padding: 0.5rem;
+                                border-radius: 0.5rem;
+                                color: var(--Orange-coral);
                             }
                         }
+
 
                         .item__contenu {
                             background-color: var(--Bleu-mist);

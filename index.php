@@ -1,6 +1,7 @@
 <?php
 
 $niveau = "";
+$strMessageConfirmation = "";
 
 include($niveau . 'assets/inc/config.inc.php');
 
@@ -27,6 +28,15 @@ if (isset($_GET['btn_suppression'])) {
     $pdosResultat->bindParam(':idUtilisateur', $intIdUtilisateur, PDO::PARAM_INT);
     $pdosResultat->execute();
     $pdosResultat->closeCursor();
+    $strMessageConfirmation = "La liste a été supprimée avec succès.";
+}
+
+if (isset($_GET['strCodeOperation'])) {
+    if ($_GET['strCodeOperation'] === "nouveau") {
+        $strMessageConfirmation = "La liste a été créée avec succès.";
+    } else if ($_GET['strCodeOperation'] === "modifier") {
+        $strMessageConfirmation = "La liste a été modifiée avec succès.";
+    }
 }
 
 /* Requete des listes de l'utilisateur */
@@ -98,9 +108,11 @@ function simplifierTexte($p_couleur)
 <main class="main" id="main">
     <div class="main__containeur">
 
-        <div id="successSummary" class="alert-success" role="status" aria-live="polite">
-            <p id="successSummaryText"></p>
-        </div>
+        <?php if (!empty($strMessageConfirmation)) { ?>
+            <div id="successSummary" class="alert-success" role="status" aria-live="polite">
+                <p id="successSummaryText"><?php echo $strMessageConfirmation ?></p>
+            </div>
+        <?php } ?>
 
         <h1>Bienvenue <?php echo $arrUtilisateur['prenom'] ?> !</h1>
 
@@ -120,24 +132,26 @@ function simplifierTexte($p_couleur)
                 <?php
                 foreach ($arrListes as $liste) { ?>
                     <li class="liste__item liste-<?php echo simplifiertexte($liste['nom_couleur_fr']) ?>">
-                        <a href="pages/liste/index.php?idListe=<?php echo $liste['id_liste'] ?>">
+                        <div class="liste-titre__containeur flex">
                             <p class="gros-texte item__titre"><?php echo $liste['nom_liste'] ?></p>
-                            <div class="item__contenu flex">
-                                <p><?php echo $liste['nb_items'] ?> items</p>
-                                <div class="item__controle flex">
-                                    <form action="pages/liste/maj/index.php" method="get">
-                                        <input type="hidden" name="idListe" value="<?php echo $liste['id_liste'] ?>">
-                                        <input type="submit" name="btn_afficher" value=""
-                                               aria-label="Editer la liste <?php echo $liste['nom_liste'] ?>">
-                                    </form>
+                            <a href="pages/liste/index.php?idListe=<?php echo $liste['id_liste'] ?>">Consulter la liste</a>
+                        </div>
+                        <div class="item__contenu flex">
+                            <p><?php echo $liste['nb_items'] ?> items</p>
+                            <div class="item__controle flex">
+                                <form action="pages/liste/maj/index.php" method="get">
+                                    <input type="hidden" name="idListe" value="<?php echo $liste['id_liste'] ?>">
+                                    <input type="submit" name="btn_afficher" value=""
+                                           aria-label="Editer la liste <?php echo $liste['nom_liste'] ?>">
+                                </form>
 
-                                    <input type="button" name="btn_suppression"
-                                           class="btn-open-modal"
-                                           data-item-id="<?php echo $liste['id_liste'] ?>" value=""
-                                           data-item-name="<?php echo $liste['nom_liste'] ?>"
-                                           aria-label="Supprimer la liste <?php echo $liste['nom_liste'] ?>">
-                                </div>
+                                <input type="button" name="btn_suppression"
+                                       class="btn-open-modal"
+                                       data-item-id="<?php echo $liste['id_liste'] ?>" value=""
+                                       data-item-name="<?php echo $liste['nom_liste'] ?>"
+                                       aria-label="Supprimer la liste <?php echo $liste['nom_liste'] ?>">
                             </div>
+                        </div>
                         </a>
                     </li>
 
