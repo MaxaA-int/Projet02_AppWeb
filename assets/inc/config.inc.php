@@ -6,15 +6,16 @@ $blnLocal = (stristr($_SERVER['HTTP_HOST'], 'local') || (substr($_SERVER['HTTP_H
 
 // Selon l'environnement d'exécution (développement ou production)
 $strBD = '26_rpni1_P2_maxime';
-$strUser = '26_rpni1_P2_maxime';
 $strPassword = '2435415*T1m';
 
 if ($blnLocal) {
     $strHost = 'localhost;port=8889';
+    $strUser = '26_rpni1_P2_maxime';
     error_reporting(E_ALL);
 
 } else {
     $strHost = 'timunix3.cegep-ste-foy.qc.ca';
+    $strUser = '26_pwem_maxime';
     error_reporting(E_ALL & ~E_NOTICE);
 }
 
