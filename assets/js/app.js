@@ -103,12 +103,12 @@ function verifierChampNom() {
     let strValeur = refInputName.value.trim();
 
     if (strValeur === '') {
-        refInputNameErreur.textContent = "Le nom de la liste est obligatoire.";
+        refInputNameErreur.textContent = "⚠️ Le nom de la liste est obligatoire.";
         return false;
     }
 
     if (!regexNom.test(strValeur)) {
-        refInputNameErreur.textContent = "Le nom de la liste ne doit pas dépasser 55 caractères et ne peut contenir que des lettres, des chiffres, des espaces, des apostrophes, des tirets et le caractère #.";
+        refInputNameErreur.textContent = "⚠️ Le nom de la liste ne doit pas dépasser 55 caractères et ne peut contenir que des lettres, des chiffres, des espaces, des apostrophes, des tirets et le caractère #.";
         return false;
     }
 
@@ -125,7 +125,7 @@ function verifierChampCouleur() {
     });
 
     if (!isChecked) {
-        refInputCouleurErreur.textContent = "Veuillez sélectionner une couleur.";
+        refInputCouleurErreur.textContent = "⚠️ Veuillez sélectionner une couleur.";
         return false;
     }
 
@@ -153,6 +153,21 @@ function validerFormulaire(event) {
         const strNomSaisi = refInputName.value.trim();
         refSuccessSummaryText.textContent = '✅ La liste « ' + strNomSaisi + ' » a été créée avec succès.';
     }
+}
 
+/* JAVASCRIPT BARRE DE RECHERCHE */
+
+const refSearchInput = document.getElementById('nav__search');
+const refSearchIcon = document.querySelector(".nav__search-containeur label");
+
+if (refSearchIcon) {
+    refSearchIcon.addEventListener('click', function () {
+        if (refSearchInput.classList.contains('visually-hidden')) {
+            refSearchInput.classList.remove('visually-hidden');
+            refSearchInput.focus();
+        } else {
+            refSearchInput.classList.add('visually-hidden');
+        }
+    });
 }
 

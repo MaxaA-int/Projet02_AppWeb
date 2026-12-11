@@ -75,9 +75,8 @@ $pdosResultat->closeCursor();
 function simplifierTexte($p_couleur)
 {
     $resultat = mb_strtolower($p_couleur, 'UTF-8');
-    $transliterator = Transliterator::create('Any-latin; Latin-ASCII');
-
-    return $transliterator->transliterate($resultat);
+    $resultat = str_replace(" ", "-", $resultat);
+    return Transliterator::create('Any-latin; Latin-ASCII')->transliterate($resultat);
 }
 
 ?>
@@ -117,7 +116,7 @@ function simplifierTexte($p_couleur)
         <h1>Bienvenue <?php echo $arrUtilisateur['prenom'] ?> !</h1>
 
         <div class="liste__haut flex">
-            <h2>Vos liste :</h2>
+            <h2>Vos listes :</h2>
             <form action="pages/liste/maj/index.php" method="get">
                 <button class="btn-principal" type="submit" name="btn_ajouter" value="ajouter">Créer une nouvelle
                     liste
@@ -134,7 +133,8 @@ function simplifierTexte($p_couleur)
                     <li class="liste__item liste-<?php echo simplifiertexte($liste['nom_couleur_fr']) ?>">
                         <div class="liste-titre__containeur flex">
                             <p class="gros-texte item__titre"><?php echo $liste['nom_liste'] ?></p>
-                            <a href="pages/liste/index.php?idListe=<?php echo $liste['id_liste'] ?>">Consulter la liste</a>
+                            <a href="pages/liste/index.php?idListe=<?php echo $liste['id_liste'] ?>">Consulter la
+                                liste</a>
                         </div>
                         <div class="item__contenu flex">
                             <p><?php echo $liste['nb_items'] ?> items</p>

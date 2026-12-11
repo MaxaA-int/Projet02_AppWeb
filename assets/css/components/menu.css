@@ -13,11 +13,38 @@
             max-width: 1000px;
             justify-content: space-between;
             align-items: center;
+            flex-direction: column;
+            gap: 1rem;
 
             .nav__user {
                 flex-direction: row;
                 gap: 1rem;
                 align-items: center;
+
+                .nav__search-containeur {
+                    flex-direction: row;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.5rem;
+
+                    input {
+                        background-color: var(--Bleu-charbon);
+                        color: var(--Blanc);
+                        border: 1px solid var(--Blanc);
+                        border-radius: 1rem;
+                        padding: 0.5rem 1rem;
+                        width: 100%;
+                        max-width: 400px;
+                    }
+
+                    label:hover {
+                        cursor: pointer;
+
+                        svg {
+                            color: var(--Orange-coral);
+                        }
+                    }
+                }
 
                 .compte__link:has(img:hover) {
                     img {
@@ -31,12 +58,12 @@
                 }
 
                 details:open svg {
-                    color: salmon;
+                    color: var(--Orange-coral);
                 }
 
                 @media (hover: hover) {
                     details:has(summary:hover) svg {
-                        color: salmon;
+                        color: var(--Orange-coral);
                     }
                 }
 
@@ -95,13 +122,23 @@
                                 }
 
                                 .notification__item--date {
-                                    color: var(--Orange);
+                                    color: #f5d2d2;
                                 }
                             }
                         }
                     }
 
                 }
+            }
+        }
+    }
+
+    /* Affichage Grosse Tablette - 768px */
+    @media screen and (min-width: 48.875rem) {
+        nav.navigation-principale {
+
+            ul.nav__list {
+                flex-direction: row;
             }
         }
     }

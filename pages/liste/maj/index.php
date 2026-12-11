@@ -169,9 +169,8 @@ function validerIdCouleur()
 function simplifierTexte($p_couleur)
 {
     $resultat = mb_strtolower($p_couleur, 'UTF-8');
-    $transliterator = Transliterator::create('Any-latin; Latin-ASCII');
-
-    return $transliterator->transliterate($resultat);
+    $resultat = str_replace(" ", "-", $resultat);
+    return Transliterator::create('Any-latin; Latin-ASCII')->transliterate($resultat);
 }
 
 /**
