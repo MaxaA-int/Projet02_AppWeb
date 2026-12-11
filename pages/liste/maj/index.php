@@ -260,11 +260,11 @@ if ($strCodeErreur !== "00000") {
                                 <input type="radio"
                                         <?php echo ecrireChecked("$couleur[id_couleur]", "id_couleur") ?>
                                        aria-label="Couleur <?php echo $couleur['nom_couleur_fr'] ?>"
-                                       title="Couleur <?php echo $couleur['nom_couleur_fr'] ?>"
                                        class="visually-hidden liste-<?php echo simplifierTexte($couleur['nom_couleur_fr']) ?>"
                                        name="idCouleur" value="<?php echo $couleur['id_couleur'] ?>"
                                        id="couleur_<?php echo $couleur['id_couleur'] ?>">
                                 <label for="couleur_<?php echo $couleur['id_couleur'] ?>"
+                                       title="Couleur <?php echo $couleur['nom_couleur_fr'] ?>"
                                        class="fond-radio liste-<?php echo simplifierTexte($couleur['nom_couleur_fr']) ?>">
                                 </label>
                             </li>
@@ -316,7 +316,7 @@ if ($strCodeErreur !== "00000") {
                 <div class="modal-footer">
                     <button type="button" id="cancelBtn" class="btn">Annuler</button>
 
-                    <form action="<?php echo $niveau?>index.php" method="get">
+                    <form action="<?php echo $niveau ?>index.php" method="get">
                         <input type="hidden" name="idListe" id="hiddenIdListe" value="">
                         <input type="hidden" name="btn_suppression" value="">
                         <button type="submit" id="confirmBtn" class="btn btn-danger">Supprimer définitivement</button>

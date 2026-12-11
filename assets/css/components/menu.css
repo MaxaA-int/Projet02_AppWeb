@@ -30,12 +30,14 @@
                     border: none;
                 }
 
-                details:open img {
-                    content: url("../../img/icons/notification-active.svg");
+                details:open svg {
+                    color: salmon;
                 }
 
-                details:hover img {
-                    content: url("../../img/icons/notification-active.svg");
+                @media (hover: hover) {
+                    details:has(summary:hover) svg {
+                        color: salmon;
+                    }
                 }
 
                 details {
@@ -85,6 +87,7 @@
                                     height: 15px;
                                     border-radius: 1rem;
                                     margin-right: 0.5rem;
+                                    outline: 2px solid var(--Blanc);
                                 }
 
                                 .notification__item--text {
